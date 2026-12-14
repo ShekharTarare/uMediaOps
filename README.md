@@ -1,4 +1,4 @@
-# uMediaOps - Media Management Suite for Umbraco
+﻿# uMediaOps - Media Management Suite for Umbraco
 
 [![NuGet](https://img.shields.io/nuget/v/uMediaOps?color=blue)](https://www.nuget.org/packages/uMediaOps)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uMediaOps)](https://www.nuget.org/packages/uMediaOps)
@@ -38,7 +38,7 @@ Comprehensive media management package for Umbraco 17 & 18 that helps you find d
 dotnet add package uMediaOps
 ```
 
-> **On Umbraco 17?** Use the v1.x branch: `dotnet add package uMediaOps --version 1.0.6`
+> **On Umbraco 18?** Use `dotnet add package uMediaOps --version 2.0.0`. **On Umbraco 17?** Use `dotnet add package uMediaOps --version 1.0.6`.
 
 The package automatically:
 
@@ -84,12 +84,14 @@ Add to your `appsettings.json` (optional — defaults are provided):
 
 | uMediaOps Version | Umbraco Version | .NET Version | Branch    | NuGet Package    |
 | ----------------- | --------------- | ------------ | --------- | ---------------- |
-| **2.x**           | Umbraco 18.x    | .NET 10      | `main`    | `uMediaOps` v2.x |
+| **3.x**           | Umbraco 19.x    | .NET 11      | `main`    | `uMediaOps` v3.x |
+| **2.x**           | Umbraco 18.x    | .NET 10      | `v18/dev` | `uMediaOps` v2.x |
 | **1.x**           | Umbraco 17.x    | .NET 10      | `v17/dev` | `uMediaOps` v1.x |
 
 ### Which version should I use?
 
-- **Umbraco 18** → Install `uMediaOps` version 2.x (`dotnet add package uMediaOps`)
+- **Umbraco 19** → Install `uMediaOps` version 3.x (`dotnet add package uMediaOps`)
+- **Umbraco 18** → Install `uMediaOps` version 2.x (`dotnet add package uMediaOps --version 2.0.0`)
 - **Umbraco 17** → Install `uMediaOps` version 1.x (`dotnet add package uMediaOps --version 1.0.6`)
 
 ### Upgrading from 1.x to 2.x
@@ -104,7 +106,8 @@ The v2.0 package is API-compatible with v1.x. The only change is the Umbraco ver
 
 ### Branch Strategy
 
-- **`main`** — Active development for Umbraco 18 (v2.x releases)
+- **`main`** — Active development for Umbraco 19 (v3.x releases)
+- **`v18/dev`** — Maintenance branch for Umbraco 18 (v2.x patch releases)
 - **`v17/dev`** — Maintenance branch for Umbraco 17 (v1.x patch releases)
 
 ## Database Tables

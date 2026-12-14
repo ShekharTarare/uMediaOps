@@ -2,9 +2,9 @@ name: Build & Verify
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'v*/dev']
   pull_request:
-    branches: [main]
+    branches: [main, 'v*/dev']
 
 jobs:
   build:
