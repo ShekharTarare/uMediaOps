@@ -1,13 +1,18 @@
-﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @using Umbraco.Cms.Core.Models.PublishedContent
 @using Umbraco.Cms.Core.Routing
 @using Umbraco.Extensions
+@using Umbraco.Cms.Core.PublishedCache
+@using Umbraco.Cms.Core.Services
+@using Umbraco.Cms.Core.Services.Navigation
 
 @inject IPublishedValueFallback PublishedValueFallback
 @inject IPublishedUrlProvider PublishedUrlProvider
+@inject IPublishedContentStatusFilteringService PublishedContentStatusFilteringService
+@inject IDocumentNavigationQueryService DocumentNavigationQueryService
 @{
     var siteSection = Model.AncestorOrSelf(2);
-    var selection = siteSection.Children.Where(x => x.IsVisible(PublishedValueFallback));
+    var selection = siteSection.Children(DocumentNavigationQueryService, PublishedContentStatusFilteringService).Where(x => x.IsVisible(PublishedValueFallback));
 }
 
 @foreach (var item in selection)
