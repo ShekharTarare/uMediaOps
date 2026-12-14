@@ -17,8 +17,8 @@ Thank you for your interest in contributing to uMediaOps!
 
 ### Requirements
 
-- .NET 10.0 SDK
-- Umbraco 17+
+- .NET 11.0 SDK
+- Umbraco 19+
 - Visual Studio 2022 or VS Code
 
 ### Building and Running

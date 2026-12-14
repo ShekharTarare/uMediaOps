@@ -4,12 +4,12 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uMediaOps)](https://www.nuget.org/packages/uMediaOps)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-3544B1?logo=umbraco)](https://marketplace.umbraco.com/package/umediaops)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/ShekharTarare/uMediaOps/blob/main/LICENSE)
-[![Umbraco 17 | 18](https://img.shields.io/badge/Umbraco-17%20%7C%2018-orange)](https://umbraco.com)
+[![Umbraco 19](https://img.shields.io/badge/Umbraco-19-orange)](https://umbraco.com)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-purple)](https://dotnet.microsoft.com)
 
 ![uMediaOps Logo](https://raw.githubusercontent.com/ShekharTarare/uMediaOps/main/src/uMediaOps/icon.png)
 
-Comprehensive media management package for Umbraco 17 & 18 that helps you find duplicates, clean up unused media, create backups, and track all operations with audit logging.
+Comprehensive media management package for Umbraco 19 that helps you find duplicates, clean up unused media, create backups, and track all operations with audit logging.
 
 ## Features
 
@@ -38,7 +38,7 @@ Comprehensive media management package for Umbraco 17 & 18 that helps you find d
 dotnet add package uMediaOps
 ```
 
-> **On Umbraco 17?** Use the v1.x branch: `dotnet add package uMediaOps --version 1.0.6`
+> **On Umbraco 18?** Use `dotnet add package uMediaOps --version 2.0.0`. **On Umbraco 17?** Use `dotnet add package uMediaOps --version 1.0.6`.
 
 The package automatically:
 
@@ -76,21 +76,34 @@ Add to your `appsettings.json` (optional — defaults are provided):
 
 ## Requirements
 
-- Umbraco 18.0+
-- .NET 10.0+
+- Umbraco 19.0+
+- .NET 11.0+
 - SQLite or SQL Server
 
 ## Version Compatibility
 
 | uMediaOps Version | Umbraco Version | .NET Version | Branch    | NuGet Package    |
 | ----------------- | --------------- | ------------ | --------- | ---------------- |
-| **2.x**           | Umbraco 18.x    | .NET 10      | `main`    | `uMediaOps` v2.x |
+| **3.x**           | Umbraco 19.x    | .NET 11      | `main`    | `uMediaOps` v3.x |
+| **2.x**           | Umbraco 18.x    | .NET 10      | `v18/dev` | `uMediaOps` v2.x |
 | **1.x**           | Umbraco 17.x    | .NET 10      | `v17/dev` | `uMediaOps` v1.x |
 
 ### Which version should I use?
 
-- **Umbraco 18** → Install `uMediaOps` version 2.x (`dotnet add package uMediaOps`)
+- **Umbraco 19** → Install `uMediaOps` version 3.x (`dotnet add package uMediaOps`)
+- **Umbraco 18** → Install `uMediaOps` version 2.x (`dotnet add package uMediaOps --version 2.0.0`)
 - **Umbraco 17** → Install `uMediaOps` version 1.x (`dotnet add package uMediaOps --version 1.0.6`)
+
+### Upgrading from 2.x to 3.x
+
+If you're upgrading from Umbraco 18 to Umbraco 19:
+
+1. Install the .NET 11 SDK and set your project to `net11.0`
+2. Update your Umbraco packages to 19.x
+3. Update uMediaOps to 3.x: `dotnet add package uMediaOps --version 3.0.0`
+4. Build and run, no migration steps required
+
+The backoffice in Umbraco 19 authenticates with a cookie instead of client-side tokens, and uMediaOps 3.x uses that. Database tables, configuration, and functionality remain the same.
 
 ### Upgrading from 1.x to 2.x
 
@@ -104,7 +117,8 @@ The v2.0 package is API-compatible with v1.x. The only change is the Umbraco ver
 
 ### Branch Strategy
 
-- **`main`** — Active development for Umbraco 18 (v2.x releases)
+- **`main`** — Active development for Umbraco 19 (v3.x releases)
+- **`v18/dev`** — Maintenance branch for Umbraco 18 (v2.x patch releases)
 - **`v17/dev`** — Maintenance branch for Umbraco 17 (v1.x patch releases)
 
 ## Database Tables

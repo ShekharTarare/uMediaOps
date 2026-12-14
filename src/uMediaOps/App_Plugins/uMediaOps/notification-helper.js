@@ -1,7 +1,7 @@
 /**
  * Reusable notification helper for uMediaOps
  * Shows Umbraco-style notifications for success, error, and warning messages
- * Compatible with Umbraco 17
+ * Compatible with Umbraco 19
  */
 
 import { UMB_NOTIFICATION_CONTEXT } from '@umbraco-cms/backoffice/notification'
