@@ -61,8 +61,9 @@ export class AuthenticationHelper {
     }
 
     try {
+      // keepAlive() resolves to true when the server renewed the session
       if (typeof this.authContext.keepAlive === 'function') {
-        await this.authContext.keepAlive()
+        return (await this.authContext.keepAlive()) === true
       }
       if (typeof this.authContext.getIsAuthorized === 'function') {
         return !!this.authContext.getIsAuthorized()
