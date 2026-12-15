@@ -1,6 +1,6 @@
 # uMediaOps Test Site
 
-Umbraco 17 test site for developing and testing the uMediaOps package.
+Umbraco 19 test site for developing and testing the uMediaOps package.
 
 ## Quick Start
 
@@ -14,7 +14,7 @@ Open `https://localhost:44353/umbraco` — login: `admin@example.com` / `ChangeM
 
 ## What This Site Includes
 
-- Umbraco 17 with The Starter Kit (sample content with media references)
+- Umbraco 19 with The Starter Kit (sample content with media references)
 - uMediaOps package loaded via project reference
 - App_Plugins automatically copied on build
 - SQLite database (auto-created on first run)

@@ -27,6 +27,11 @@ All notable changes to uMediaOps will be documented in this file.
 - Navigation views use the Umbraco 19 `Children(...)` method, which replaced the `Children` property
 - Removed the `AllowEditInvariantFromNonDefault` setting, which Umbraco 19 no longer reads
 
+### Documentation
+
+- README covers Umbraco 17, 18 and 19: compatibility table and install commands per version, requirements, upgrade steps, and new How It Works and Security sections
+- Test site README updated to Umbraco 19
+
 ### Notes
 
 - The `main` branch now targets Umbraco 19
