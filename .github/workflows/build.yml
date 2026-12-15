@@ -11,10 +11,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Check version numbers match
+        run: |
+          version=$(grep -oP '(?<=<Version>)[^<]+' src/uMediaOps/uMediaOps.csproj)
+          plugins=src/uMediaOps/App_Plugins/uMediaOps
+          echo "Package version: $version"
+          fail=0
+          grep -q "\"version\": \"$version\"" "$plugins/umbraco-package.json" || { echo "umbraco-package.json version does not match"; fail=1; }
+          grep -q ">v$version<" "$plugins/umediaops-overview-dashboard.js" || { echo "overview dashboard version label does not match"; fail=1; }
+          # Every ?v= cache-buster must equal the package version
+          bad=$(grep -rnoP '\?v=[^"'"'"']+' "$plugins" | grep -v "?v=$version\$" || true)
+          if [ -n "$bad" ]; then echo "Mismatched ?v= values:"; echo "$bad"; fail=1; fi
+          # Every relative import must carry the cache-buster
+          missing=$(grep -rnP "(from |import )'\.{1,2}/[^'?]+\.js'" "$plugins" || true)
+          if [ -n "$missing" ]; then echo "Relative imports without ?v=:"; echo "$missing"; fail=1; fi
+          exit $fail
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
@@ -28,7 +44,7 @@ jobs:
         run: dotnet pack src/uMediaOps/uMediaOps.csproj --configuration Release --no-build --output ./nupkg
 
       - name: Upload NuGet artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: ./nupkg/*.nupkg

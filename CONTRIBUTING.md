@@ -18,8 +18,20 @@ Thank you for your interest in contributing to uMediaOps!
 ### Requirements
 
 - .NET 11.0 SDK
-- Umbraco 19+
+- Umbraco 19+ (`main`)
 - Visual Studio 2022 or VS Code
+
+### Branches
+
+| Branch    | Umbraco | Package version | .NET |
+| --------- | ------- | --------------- | ---- |
+| `main`    | 19      | 3.x             | 11   |
+| `v18/dev` | 18      | 2.x             | 10   |
+| `v17/dev` | 17      | 1.x             | 10   |
+
+Open pull requests against the branch for the Umbraco version you are targeting. Fixes that apply to several versions should be made on `main` first and then backported.
+
+Use the .NET 11 SDK for `main` and the .NET 10 SDK for `v18/dev` and `v17/dev`.
 
 ### Building and Running
 
@@ -58,6 +70,16 @@ Open `https://localhost:44353/umbraco` to access the backoffice.
 - Test migrations on both SQLite and SQL Server
 - Use FluentMigrator's typed API (no raw SQL Server-specific syntax)
 - Check `TableExists()` before creating tables
+
+## Releasing
+
+1. Bump the version everywhere it appears, in one commit: `<Version>` in `src/uMediaOps/uMediaOps.csproj`, `"version"` in `umbraco-package.json`, the version label in `umediaops-overview-dashboard.js`, and every `?v=` cache-buster in `App_Plugins`. The build workflow fails if any of them disagree.
+2. Update `CHANGELOG.md`.
+3. Merge the release PR, then tag the merge commit (for example `v3.0.0` on `main`, or `v2.0.1` on `v18/dev`) and push the tag.
+4. Create the GitHub Release from that tag. The Publish to NuGet workflow builds the tag with the .NET SDK it targets, checks the csproj version matches the tag, pushes to NuGet and attaches the `.nupkg` to the release.
+5. To publish an existing tag by hand, go to **Actions > Publish to NuGet > Run workflow** on `main` and enter the tag.
+
+Publishing uses NuGet Trusted Publishing (OIDC), so there is no API key secret to rotate.
 
 ## Pull Request Process
 

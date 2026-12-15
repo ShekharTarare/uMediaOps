@@ -7,7 +7,7 @@
       "type": "stylesheet",
       "alias": "uMediaOps.Styles",
       "name": "uMediaOps Styles",
-      "js": "/App_Plugins/uMediaOps/umediaops-styles.css"
+      "js": "/App_Plugins/uMediaOps/umediaops-styles.css?v=3.0.0"
     },
     {
       "type": "section",
@@ -23,7 +23,7 @@
       "type": "sectionView",
       "alias": "uMediaOps.overview.dashboard",
       "name": "uMediaOps Overview",
-      "element": "/App_Plugins/uMediaOps/umediaops-overview-dashboard.js",
+      "element": "/App_Plugins/uMediaOps/umediaops-overview-dashboard.js?v=3.0.0",
       "elementName": "umediaops-overview-dashboard",
       "weight": 1000,
       "meta": {
@@ -42,7 +42,7 @@
       "type": "sectionView",
       "alias": "uMediaOps.duplicates",
       "name": "Duplicates",
-      "element": "/App_Plugins/uMediaOps/duplicate-groups-combined.js",
+      "element": "/App_Plugins/uMediaOps/duplicate-groups-combined.js?v=3.0.0",
       "elementName": "umediaops-duplicate-groups-combined",
       "weight": 900,
       "meta": {
@@ -61,7 +61,7 @@
       "type": "sectionView",
       "alias": "uMediaOps.unusedMediaFinder",
       "name": "Unused Media Finder",
-      "element": "/App_Plugins/uMediaOps/unused-media-finder-dashboard.js",
+      "element": "/App_Plugins/uMediaOps/unused-media-finder-dashboard.js?v=3.0.0",
       "elementName": "umediaops-unused-media-finder-dashboard",
       "weight": 700,
       "meta": {
@@ -80,7 +80,7 @@
       "type": "sectionView",
       "alias": "uMediaOps.backup.dashboard",
       "name": "Backup Management",
-      "element": "/App_Plugins/uMediaOps/backup-dashboard.js",
+      "element": "/App_Plugins/uMediaOps/backup-dashboard.js?v=3.0.0",
       "elementName": "umediaops-backup-dashboard",
       "weight": 400,
       "meta": {
@@ -99,7 +99,7 @@
       "type": "sectionView",
       "alias": "uMediaOps.audit.log.dashboard",
       "name": "Audit Log",
-      "element": "/App_Plugins/uMediaOps/audit-log-dashboard.js",
+      "element": "/App_Plugins/uMediaOps/audit-log-dashboard.js?v=3.0.0",
       "elementName": "umediaops-audit-log-dashboard",
       "weight": 200,
       "meta": {

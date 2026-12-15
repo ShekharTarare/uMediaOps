@@ -1,7 +1,7 @@
 import { LitElement, css, html } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import { AuthenticationHelper } from './authentication-helper.js'
-import { NotificationHelper } from './notification-helper.js'
+import { AuthenticationHelper } from './authentication-helper.js?v=3.0.0'
+import { NotificationHelper } from './notification-helper.js?v=3.0.0'
 
 export class ReferenceViewer extends UmbElementMixin(LitElement) {
   static properties = {

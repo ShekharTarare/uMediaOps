@@ -1,8 +1,8 @@
 import { LitElement, css, html } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import './umediaops-logo.js'
-import { NotificationHelper } from './notification-helper.js'
-import { AuthenticationHelper } from './authentication-helper.js'
+import './umediaops-logo.js?v=3.0.0'
+import { NotificationHelper } from './notification-helper.js?v=3.0.0'
+import { AuthenticationHelper } from './authentication-helper.js?v=3.0.0'
 
 export class DuplicateGroupsList extends UmbElementMixin(LitElement) {
   static properties = {

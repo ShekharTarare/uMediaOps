@@ -1,6 +1,6 @@
 import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import './umediaops-logo.js'
+import './umediaops-logo.js?v=3.0.0'
 
 export class uMediaOpsSidebarMenu extends UmbElementMixin(LitElement) {
   static styles = css`

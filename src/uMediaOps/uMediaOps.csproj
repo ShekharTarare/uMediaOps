@@ -10,7 +10,7 @@
     <Product>uMediaOps</Product>
     <PackageId>uMediaOps</PackageId>
     <Title>uMediaOps - Media Management Suite for Umbraco</Title>
-    <Description>Comprehensive media management suite for Umbraco 19+ including duplicate detection using SHA256 hashing, unused media finder, backup management, and audit logging.</Description>
+    <Description>Comprehensive media management suite for Umbraco including duplicate detection using SHA256 hashing, unused media finder, backup management, and audit logging. Version 3.x supports Umbraco 19; version 2.x supports Umbraco 18; version 1.x supports Umbraco 17.</Description>
     <PackageTags>umbraco;umbraco-marketplace;media;duplicates;unused-media;backup;audit</PackageTags>
     <Version>3.0.0</Version>
     <Authors>Shekhar Tarare</Authors>
@@ -32,6 +32,8 @@
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" Version="[19.0.0,20.0.0)" />
     <PackageReference Include="Umbraco.Cms.Api.Management" Version="[19.0.0,20.0.0)" />
+    <!-- Resolves patched version of a transitive dependency (GHSA-jhxf-6qff-p2jg); not flowed to consumers -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
