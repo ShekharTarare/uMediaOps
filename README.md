@@ -45,7 +45,7 @@ Comprehensive media management package for Umbraco that helps you find duplicate
 ### Umbraco 19
 
 ```bash
-dotnet add package uMediaOps --version 3.0.0
+dotnet add package uMediaOps --version 3.0.1
 ```
 
 ### Umbraco 18
@@ -119,7 +119,7 @@ Add to your `appsettings.json` (optional — defaults are provided):
 3. Update the package:
 
    ```bash
-   dotnet add package uMediaOps --version 3.0.0
+   dotnet add package uMediaOps --version 3.0.1
    ```
 
 4. Start the site. Umbraco runs its own upgrade first. uMediaOps 3.0.0 has no new database migrations, so its tables and data are used as they are.
