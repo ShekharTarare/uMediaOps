@@ -1,7 +1,7 @@
 import { LitElement, css, html } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import { AuthenticationHelper } from './authentication-helper.js?v=3.0.0'
-import { NotificationHelper } from './notification-helper.js?v=3.0.0'
+import { AuthenticationHelper } from './authentication-helper.js?v=3.0.1'
+import { NotificationHelper } from './notification-helper.js?v=3.0.1'
 
 export class AuditLogDashboard extends UmbElementMixin(LitElement) {
   static properties = {

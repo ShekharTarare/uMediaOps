@@ -12,7 +12,7 @@
     <Title>uMediaOps - Media Management Suite for Umbraco</Title>
     <Description>Comprehensive media management suite for Umbraco including duplicate detection using SHA256 hashing, unused media finder, backup management, and audit logging. Version 3.x supports Umbraco 19; version 2.x supports Umbraco 18; version 1.x supports Umbraco 17.</Description>
     <PackageTags>umbraco;umbraco-marketplace;media;duplicates;unused-media;backup;audit</PackageTags>
-    <Version>3.0.0</Version>
+    <Version>3.0.1</Version>
     <Authors>Shekhar Tarare</Authors>
     <Company>Shekhar Tarare</Company>
     <Copyright>Copyright © 2026 Shekhar Tarare</Copyright>

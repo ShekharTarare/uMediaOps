@@ -1,8 +1,8 @@
 import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import { AuthenticationHelper } from './authentication-helper.js?v=3.0.0'
-import { NotificationHelper } from './notification-helper.js?v=3.0.0'
-import './umediaops-logo.js?v=3.0.0'
+import { AuthenticationHelper } from './authentication-helper.js?v=3.0.1'
+import { NotificationHelper } from './notification-helper.js?v=3.0.1'
+import './umediaops-logo.js?v=3.0.1'
 
 export class uMediaOpsOverviewDashboard extends UmbElementMixin(LitElement) {
   static properties = {
@@ -520,7 +520,7 @@ export class uMediaOpsOverviewDashboard extends UmbElementMixin(LitElement) {
             </h1>
             <p class="hero-tagline">Media Management Suite for Umbraco</p>
           </div>
-          <span class="hero-version">v3.0.0</span>
+          <span class="hero-version">v3.0.1</span>
         </div>
       </div>
 

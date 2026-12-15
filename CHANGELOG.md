@@ -2,6 +2,20 @@
 
 All notable changes to uMediaOps will be documented in this file.
 
+## [3.0.1] - 2026-12-16
+
+### Fixed
+
+- When a request returns 401, the backoffice helper now uses the result of Umbraco's `keepAlive()` to decide whether the session was renewed. Previously the result was ignored, so an expired session could trigger a pointless retry
+
+### Changed
+
+- Version bumped to 3.0.1 in the package, manifest, dashboard label and `?v=` cache-busters, so browsers load the updated helper
+
+### Notes
+
+- No database migrations. Upgrading from 3.0.0 needs no configuration changes
+
 ## [3.0.0] - 2026-12-16
 
 ### Changed
