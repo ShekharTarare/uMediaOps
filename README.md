@@ -4,12 +4,12 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uMediaOps)](https://www.nuget.org/packages/uMediaOps)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-3544B1?logo=umbraco)](https://marketplace.umbraco.com/package/umediaops)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/ShekharTarare/uMediaOps/blob/main/LICENSE)
-[![Umbraco 17+](https://img.shields.io/badge/Umbraco-17%2B-orange)](https://umbraco.com)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-purple)](https://dotnet.microsoft.com)
+[![Umbraco 17–19](https://img.shields.io/badge/Umbraco-17%20%7C%2018%20%7C%2019-orange)](https://umbraco.com)
+[![.NET 10 | 11](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-purple)](https://dotnet.microsoft.com)
 
 ![uMediaOps Logo](https://raw.githubusercontent.com/ShekharTarare/uMediaOps/main/src/uMediaOps/icon.png)
 
-Comprehensive media management package for Umbraco 17+ that helps you find duplicates, clean up unused media, create backups, and track all operations with audit logging.
+Comprehensive media management package for Umbraco that helps you find duplicates, clean up unused media, create backups, and track all operations with audit logging.
 
 ## Features
 
@@ -34,8 +34,30 @@ Comprehensive media management package for Umbraco 17+ that helps you find dupli
 
 ## Installation
 
+### Version Compatibility
+
+| uMediaOps Version | Umbraco Version | .NET | Branch    |
+| ----------------- | --------------- | ---- | --------- |
+| 3.0.x             | 19              | 11   | `main`    |
+| 2.0.x             | 18              | 10   | `v18/dev` |
+| 1.0.x             | 17              | 10   | `v17/dev` |
+
+### Umbraco 19
+
 ```bash
-dotnet add package uMediaOps
+dotnet add package uMediaOps --version 3.0.0
+```
+
+### Umbraco 18
+
+```bash
+dotnet add package uMediaOps --version 2.0.0
+```
+
+### Umbraco 17
+
+```bash
+dotnet add package uMediaOps --version 1.0.6
 ```
 
 The package automatically:
@@ -72,11 +94,61 @@ Add to your `appsettings.json` (optional — defaults are provided):
 | `BackupDirectory`     | `~/App_Data/uMediaOps/Backups` | Directory for backup ZIP files. `~/` resolves to content root.              |
 | `BackupRetentionDays` | `30`                           | Days to retain backups before cleanup eligibility. `0` = keep indefinitely. |
 
+## How It Works
+
+1. **Scan for duplicates** — Every media file is hashed with SHA256. Files with the same hash are grouped together
+2. **Review the groups** — Open a group to compare the files and see where each one is used in your content
+3. **Delete safely** — Files that are referenced in content are blocked from deletion by default
+4. **Find unused media** — A separate scan looks for media that nothing references, across content, templates, views, scripts, styles and config files
+5. **Back up first** — Export the media library as a ZIP and verify its integrity with a checksum
+6. **Track everything** — The Audit Log records each operation with the user who ran it, and the Analytics view shows duplicate trends and storage savings
+
 ## Requirements
 
-- Umbraco 17.0+
-- .NET 10.0+
+- Umbraco 19 on .NET 11 (for v3.x)
+- Umbraco 18 on .NET 10 (for v2.x)
+- Umbraco 17 on .NET 10 (for v1.x)
 - SQLite or SQL Server
+
+## Upgrading
+
+### From 2.x (Umbraco 18) to 3.x (Umbraco 19)
+
+1. Back up your database. Once Umbraco 19 has upgraded it, Umbraco 18 can no longer open it.
+2. Follow Umbraco's [upgrade guide](https://docs.umbraco.com/umbraco-cms/get-started/upgrading-and-migrating/version-specific) to move your site to Umbraco 19 and .NET 11.
+3. Update the package:
+
+   ```bash
+   dotnet add package uMediaOps --version 3.0.0
+   ```
+
+4. Start the site. Umbraco runs its own upgrade first. uMediaOps 3.0.0 has no new database migrations, so its tables and data are used as they are.
+
+Existing file hashes, references, backups, analytics and audit history keep working after the upgrade. No configuration changes are needed.
+
+The updated backoffice files in `App_Plugins/uMediaOps` are copied into your project on build, replacing the 2.x files. Umbraco 19's backoffice authenticates with a cookie instead of client-side tokens, and uMediaOps 3.x uses that.
+
+Umbraco 19.0.0 depends on a version of `Microsoft.Bcl.Cryptography` with a known vulnerability ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)), and NuGet shows warning NU1903 for it. This comes from Umbraco, not uMediaOps. Until an Umbraco patch release fixes it, add the patched version to your site project:
+
+```bash
+dotnet add package Microsoft.Bcl.Cryptography --version 11.0.1
+```
+
+### From 1.x (Umbraco 17) to 2.x (Umbraco 18)
+
+1. Update your Umbraco packages to 18.x
+2. Update uMediaOps to 2.x: `dotnet add package uMediaOps --version 2.0.0`
+3. Build and run — no code changes or migration steps required
+
+The v2.0 package is API-compatible with v1.x. The only change is the Umbraco version target. All database tables, configuration, and functionality remain the same.
+
+## Security
+
+- All management endpoints require backoffice authentication (the `BackOfficeAccess` policy)
+- Files that are referenced in content are blocked from deletion by default, and each blocked attempt is written to the Audit Log
+- Backup downloads are checked to make sure the file is inside the configured backup directory
+- Backups carry a checksum, and you can verify a backup's integrity from the dashboard
+- Every operation is recorded in the Audit Log with the user who ran it
 
 ## Database Tables
 
@@ -112,6 +184,7 @@ All endpoints require backoffice authentication and are available under:
 
 ## Documentation
 
+- [Changelog](https://github.com/ShekharTarare/uMediaOps/blob/main/CHANGELOG.md)
 - [Contributing](https://github.com/ShekharTarare/uMediaOps/blob/main/CONTRIBUTING.md)
 
 ## License
