@@ -2,7 +2,7 @@
 
 All notable changes to uMediaOps will be documented in this file.
 
-## [3.0.0] - Unreleased
+## [3.0.0] - 2026-12-16
 
 ### Changed
 
