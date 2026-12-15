@@ -3,20 +3,57 @@ name: Publish to NuGet
 on:
   release:
     types: [published]
+  # Manual publish of an existing tag (any supported line: v1.x, v2.x, v3.x)
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish, e.g. v2.0.1'
+        required: true
+        type: string
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # attach the .nupkg to the GitHub Release
+      id-token: write # NuGet Trusted Publishing (OIDC)
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate tag
+        run: |
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid tag: '$RELEASE_TAG' (expected vX.Y.Z)"; exit 1
+          fi
+          echo "Publishing $RELEASE_TAG"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+
+      - name: Check package version matches tag
+        run: |
+          version=$(grep -oP '(?<=<Version>)[^<]+' src/uMediaOps/uMediaOps.csproj)
+          tfm=$(grep -oP '(?<=<TargetFramework>)[^<]+' src/uMediaOps/uMediaOps.csproj)
+          echo "Package version: $version, target: $tfm"
+          if [ "v$version" != "$RELEASE_TAG" ]; then echo "csproj version v$version does not match tag $RELEASE_TAG"; exit 1; fi
+          echo "TFM=$tfm" >> "$GITHUB_ENV"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      # Build each line with the SDK it targets (net10.0 -> .NET 10 SDK, net11.0 -> .NET 11 SDK)
+      - name: Select SDK for target framework
+        run: |
+          major="${TFM#net}"; major="${major%%.*}"
+          echo "{\"sdk\":{\"version\":\"$major.0.100\",\"rollForward\":\"latestFeature\"}}" > global.json
+          cat global.json
+          dotnet --version
 
       - name: Restore dependencies
         run: dotnet restore src/uMediaOps/uMediaOps.csproj
@@ -27,10 +64,18 @@ jobs:
       - name: Pack
         run: dotnet pack src/uMediaOps/uMediaOps.csproj --configuration Release --no-build --output ./nupkg
 
+      # Short-lived API key from nuget.org via Trusted Publishing (no stored secret)
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: shekhartarare
+
       - name: Push to NuGet
-        run: dotnet nuget push ./nupkg/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ./nupkg/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Upload package to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: ./nupkg/*.nupkg
